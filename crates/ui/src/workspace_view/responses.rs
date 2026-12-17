@@ -213,7 +213,7 @@ pub(super) struct Response {
 
 impl Response {
     pub(super) fn document(&self) -> Option<&Value> {
-        self.json.as_ref()
+        self.json.as_ref().map(std::borrow::Borrow::borrow)
     }
     pub fn new(
         result: ExecutionResponse,
